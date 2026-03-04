@@ -35,6 +35,15 @@ async function getPost(slug: string) {
   const { data, content } = matter(raw)
   const meta = data as PostMeta
 
+  // calculate word count and reading time
+  const words = content
+    .replace(/\n/g, " ") // remove newlines
+    .split(/\s+/)
+    .filter((w) => w.length > 0)
+  const wordCount = words.length
+  const readingTimeMins = Math.max(1, Math.ceil(wordCount / 200))
+  const readingTime = `${readingTimeMins} min read`
+
   const processed = await remark().use(html).process(content)
   const contentHtml = processed.toString()
 
@@ -44,6 +53,8 @@ async function getPost(slug: string) {
     date: formatDate(meta.date),
     tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
     contentHtml,
+    wordCount,
+    readingTime,
   }
 }
 
@@ -84,8 +95,14 @@ export default async function PostPage({
 
         <div style={{ marginTop: 10, opacity: 0.7, fontSize: "0.95rem" }}>
           {post.date ? <span>{post.date}</span> : <span>—</span>}
+          {post.readingTime ? (
+            <span style={{ marginLeft: 10 }}>{post.readingTime}</span>
+          ) : null}
           {post.tags.length > 0 ? (
             <span style={{ marginLeft: 10 }}>· {post.tags.join(", ")}</span>
+          ) : null}
+          {typeof post.wordCount === "number" ? (
+            <span style={{ marginLeft: 10 }}>· {post.wordCount.toLocaleString()} words</span>
           ) : null}
         </div>
       </header>

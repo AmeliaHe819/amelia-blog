@@ -42,7 +42,7 @@ export default function Nav() {
             Projects
           </a>
           <a
-            href="https://github.com"
+            href="https://github.com/AmeliaHe819"
             target="_blank"
             rel="noreferrer"
             style={{ textDecoration: "none", color: "inherit", opacity: 0.85 }}

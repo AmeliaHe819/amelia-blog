@@ -21,7 +21,7 @@ export default function Home() {
           </li>
 
           <li>
-            <a href="https://github.com">GitHub →</a>
+            <a href="https://github.com/AmeliaHe819">GitHub →</a>
           </li>
         </ul>
       </nav>
